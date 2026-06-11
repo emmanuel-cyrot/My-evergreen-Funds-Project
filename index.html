@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evergrow - Evergreen Fund Database</title>
+    <style>
+        /* --- Reset & Global Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* --- Layout Container --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .logo span {
+            color: #10b981; /* Evergreen Green */
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #64748b;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #10b981;
+        }
+
+        /* --- Hero Banner --- */
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero-banner h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .hero-banner p {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+        .btn-main {
+            display: inline-block;
+            background-color: #10b981;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-main:hover {
+            background-color: #059669;
+        }
+
+        /* --- Search & Filters Placeholder --- */
+        .search-section {
+            margin: 40px 0 20px 0;
+            display: flex;
+            gap: 15px;
+        }
+        .search-bar {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .filter-btn {
+            padding: 12px 20px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #475569;
+        }
+
+        /* --- Database Grid Layout --- */
+        .database-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        /* --- Fund Card Design --- */
+        .fund-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .fund-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .fund-badge {
+            display: inline-block;
+            background-color: #ecfdf5;
+            color: #065f46;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .fund-card h3 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .fund-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        /* Data points table inside card */
+        .fund-data {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .data-label { color: #94a3b8; }
+        .data-value { font-weight: 600; color: #334155; }
+
+        /* --- Typeform Integration Section --- */
+        .typeform-section {
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            border: 1px dashed #cbd5e1;
+        }
+        .typeform-section h2 {
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .typeform-section p {
+            color: #64748b;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">Ever<span>grow</span></div>
+            <div class="nav-links">
+                <a href="#">Explore Funds</a>
+                <a href="#submit-fund">Submit a Fund</a>
+                <a href="#">About</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="container">
+            <h1>The Open-Ended Evergreen Fund Database</h1>
+            <p>Institutional-grade reviews, terms, and structures of long-term evergreen vehicles. Built for modern investors.</p>
+            <a href="#submit-fund" class="btn-main">Add Your Fund</a>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <div class="search-section">
+            <input type="text" class="search-bar" placeholder="Search by asset class, strategy, or manager...">
+            <button class="filter-btn">Filter ↓</button>
+        </div>
+
+        <section class="database-grid">
+            
+            <div class="fund-card">
+                <span class="fund-badge">Private Equity</span>
+                <h3>Apex Long-Term Growth Fund</h3>
+                <p>Focuses on mid-market software and technology companies with indefinite holding periods.</p>
+                <div class="fund-data">
+                    <div class="data-row"><span class="data-label">Liquidity:</span><span class="data-value">Quarterly</span></div>
+                    <div class="data-row"><span class="data-label">Min. Investment:</span><span class="data-value">$100,000</span></div>
+                    <div class="data-row"><span class="data-label">Target Return:</span><span class="data-value">12-14% net</span></div>
+                </div>
+            </div>
+
+            <div class="fund-card">
+                <span class="fund-badge">Infrastructure</span>
+                <h3>Horizon Global Infrastructure</h3>
+                <p>Core infrastructure assets generating steady, inflation-linked yields across Europe and North America.</p>
+                <div class="fund-data">
+                    <div class="data-row"><span class="data-label">Liquidity:</span><span class="data-value">Semi-Annual</span></div>
+                    <div class="data-row"><span class="data-label">Min. Investment:</span><span class="data-value">$250,000</span></div>
+                    <div class="data-row"><span class="data-label">Target Return:</span><span class="data-value">7-9% net</span></div>
+                </div>
+            </div>
+
+            <div class="fund-card">
+                <span class="fund-badge">Real Estate</span>
+                <h3>Metropolitan Core Property</h3>
+                <p>An open-ended vehicle targeting high-occupancy commercial and residential real estate assets.</p>
+                <div class="fund-data">
+                    <div class="data-row"><span class="data-label">Liquidity:</span><span class="data-value">Annual</span></div>
+                    <div class="data-row"><span class="data-label">Min. Investment:</span><span class="data-value">$50,000</span></div>
+                    <div class="data-row"><span class="data-label">Target Return:</span><span class="data-value">8-10% net</span></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="typeform-section" id="submit-fund">
+            <h2>Missing an Evergreen Fund?</h2>
+            <p>Are you a fund manager or investor? Help us expand the database by submitting fund details using our secure form below.</p>
+            
+            <div style="width: 100%; height: 500px; margin: 0 auto;">
+    <div data-tf-live="01KTVKMF7WF4VK9CMR8V5X3NB0"></div>
+    <script src="https://embed.typeform.com/next/embed.js"></script>
+</div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Evergrow Database. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
